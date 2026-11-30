@@ -101,3 +101,11 @@ El demo se puede presentar sin equipo: el código se teclea y se imprime a PDF. 
 - Sin el aviso en pantalla, un cliente podría tomar los datos del caso como reales: lo aclara el consultor al presentar (la guía lo dice).
 - Los márgenes de impresión varían por controlador: la guía indica "márgenes: ninguno" y "escala 100 %".
 - Algunas pistolas vienen configuradas con otra distribución de teclado; se documenta cómo probarlo en el bloc de notas.
+
+## 9. Prueba con impresora real
+
+Guía: `planes/PRUEBA-T-013-impresora-ribetec-rt425tt.md`. Es para la Ribetec RT-425 TT de 203 dpi, con el controlador de Windows y sin agente local (ADR-0023). Los resultados se anotan aquí al ejecutarla.
+
+| Fecha | Impresora y controlador | Formato | Resultado | Nota |
+| ----- | ----------------------- | ------- | --------- | ---- |
+|       |                         |         |           |      |
