@@ -1,6 +1,6 @@
 # PLAN T-014: Inventario y acciones por lote, charola y plántula (análisis y plan)
 
-Estado: **aprobado por Fernando el 2026-11-04** con dos cambios: se descarta el bloque (se pasa de lote a charola) y, donde se registran plántulas por lote, la cantidad viene prellenada con el máximo (charolas × cavidades), porque casi siempre se usan todas las cavidades, y el máximo queda marcado en cuanto se capturan charolas y cavidades (§4, función 10). El resto, con las recomendaciones de este análisis.
+Estado: **aprobado por Fernando el 2026-11-04**; **T-014 aprobada el 2026-11-30** tras el ensayo completo (§8) con dos cambios: se descarta el bloque (se pasa de lote a charola) y, donde se registran plántulas por lote, la cantidad viene prellenada con el máximo (charolas × cavidades), porque casi siempre se usan todas las cavidades, y el máximo queda marcado en cuanto se capturan charolas y cavidades (§4, función 10). El resto, con las recomendaciones de este análisis.
 Origen: mensaje de Fernando del 2026-11-04: ver el inventario y las acciones por lote, dentro del lote por bloques o charolas y, si es posible, por plántula dentro de la charola, con análisis de costo y viabilidad.
 Decisiones relacionadas: ADR-0004 (el lote es la unidad central; charola como posible nivel adicional), ADR-0014 (identificación), ADR-0023 (etiquetas), P-14 (lote, charola o ambos), P-16 (unidad de conteo), BR-CHA-01 a 04, UC-LOT-04, UC-IDE-03.
 
@@ -134,6 +134,28 @@ Fuera del alcance:
    - etiqueta y lectura de charola.
 8. Prueba en navegador en PC y teléfono, con la pistola simulada. Los PDF de las etiquetas de charola se leen de vuelta con un decodificador independiente.
 9. Documentación, guía en Word y PR con el reporte.
+
+## 8. Cierre (2026-11-30)
+
+Ensayo completo con `/ensayar-demo` (base temporal, datos ficticios del caso Productor A). Se cumplieron los 10 criterios de T-014:
+
+- 121 charolas `FOLIO-Cnn` con su tabla, y en cada lote la suma de sus charolas da su cantidad.
+- La ficha muestra las charolas y el mapa de cavidades (8 × 16).
+- El inventario baja de tabla a lote y a charola.
+- Pérdida por cavidades en el mapa.
+- Movimiento de charolas escaneadas a otra tabla.
+- Entrega por charolas escaneadas.
+- Etiqueta de charola con su evento `LabelPrinted`.
+- Una aplicación en una sola tabla alcanza al lote repartido (L-0818) y no a los de otras tablas.
+- Lo capturado sin charola queda como "sin charola asignada".
+- La cantidad viene prellenada con el máximo y no deja pasarlo.
+- Los totales del caso (10,270 / 312 / 1,900 / 8,058) cuadran y la reconstrucción da un estado idéntico (misma huella SHA-256).
+
+T-014 se aprobó el 2026-11-30. Temas que quedaron abiertos:
+
+- **Aplicación sobre una sola tabla desde la interfaz:** la ficha solo ofrece "Este lote" o "Todo su sector". El dominio ya lo admite (ADR-0012) y está probado, pero en el demo solo se puede hacer por la API. **PENDIENTE**: se decide cómo trabajarlo aparte.
+- **Avisos de validación del navegador en su idioma:** al pasar el máximo, el navegador muestra su propio aviso, por ejemplo "Value must be less than or equal to 720" en un Chrome en inglés, junto al mensaje en español del demo. **Abierto sin trabajar** hasta que haya un producto que entregar con un cliente (decisión de Fernando, 2026-11-30).
+- **Pistola e impresora reales:** siguen pendientes en T-013.
 
 ## 7. Riesgos
 
