@@ -1,8 +1,16 @@
 // Consultas de solo lectura sobre el estado (Traceability Queries, DOMAIN_MODEL.md).
 
-import { localDate } from './dates';
+import { addDays, localDate } from './dates';
 import { LABEL_FORMATS } from './label-formats';
-import { cavityHasPlant, lotTrays, operationDate, safetyBlock } from './projection';
+import {
+  cavityHasPlant,
+  isInSubtree,
+  lotsAtLocation,
+  lotTrays,
+  operationDate,
+  safetyBlock,
+  trayLocationAt,
+} from './projection';
 import {
   Commercial,
   CORE_STAGES,
@@ -530,4 +538,50 @@ export function nextFolio(state: TraceState, config: ProducerConfig): string {
 
 export function todayFor(config: ProducerConfig, now: Date): string {
   return localDate(now, config.producer.timeZone);
+}
+
+/** A qué lotes alcanzaría una labor sobre una ubicación en una fecha (ADR-0012, T-019). */
+export interface LaborReach {
+  locationId: string;
+  code: string;
+  path: string;
+  date: string;
+  /** Lotes que el evento ligaría, con sus charolas en esa ubicación ese día. */
+  lots: { folio: string; trays: number }[];
+  /** Hasta cuándo no se entregan con ese producto; null sin producto o con intervalo desconocido. */
+  until: string | null;
+  unknownInterval: boolean;
+}
+
+/**
+ * Usa la misma regla que liga el evento (`lotsAtLocation`), así el aviso de la interfaz no
+ * promete otra cosa. La ubicación y el producto deben existir: lo valida quien llama.
+ */
+export function laborReach(
+  state: TraceState,
+  locationId: string,
+  date: string,
+  productId?: string,
+): LaborReach {
+  const loc = state.locations.get(locationId)!;
+  const lots = lotsAtLocation(state, locationId, date)
+    .map((lot) => ({
+      folio: lot.folio,
+      trays: lotTrays(state, lot).filter((t) => {
+        const at = trayLocationAt(t, date);
+        return at !== null && isInSubtree(state, at, locationId);
+      }).length,
+    }))
+    .sort((a, b) => a.folio.localeCompare(b.folio));
+  const product = productId ? state.products.get(productId) : undefined;
+  const days = product?.safetyIntervalDays ?? null;
+  return {
+    locationId,
+    code: loc.code,
+    path: locationPath(state, locationId),
+    date,
+    lots,
+    until: lots.length && days !== null ? addDays(date, days) : null,
+    unknownInterval: product !== undefined && days === null,
+  };
 }

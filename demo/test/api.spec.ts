@@ -151,6 +151,63 @@ describe('API del demo', () => {
     ]);
   });
 
+  it('una aplicación en una sola tabla bloquea solo a los lotes con charolas ahí (T-019)', async () => {
+    const server = app.getHttpServer();
+    await request(server)
+      .post('/api/events')
+      .set('x-demo-user', 'jefe')
+      .send({
+        type: 'LotTransferred',
+        entityType: 'lot',
+        entityId: ids.lot('L-0813'),
+        payload: { toLocationId: ids.loc('INV1-B-M1'), trays: ['L-0813-C20'] },
+      })
+      .expect(201);
+    const reach = await request(server)
+      .get(`/api/locations/${ids.loc('INV1-B-M1')}/reach`)
+      .query({ date: '2026-10-19', productId: ids.product('captan') })
+      .expect(200);
+    expect(reach.body).toMatchObject({
+      code: 'INV1-B-M1',
+      until: '2026-11-02',
+      lots: [
+        { folio: 'L-0813', trays: 1 },
+        { folio: 'L-0814', trays: 18 },
+      ],
+    });
+    await request(server)
+      .post('/api/events')
+      .set('x-demo-user', 'jefe')
+      .send({
+        type: 'ApplicationRecorded',
+        entityType: 'location',
+        entityId: ids.loc('INV1-B-M1'),
+        payload: { productId: ids.product('captan'), dose: '2 g/L', reason: 'Preventivo' },
+      })
+      .expect(201);
+    const safety = async (folio: string) =>
+      (await request(server).get(`/api/lots/${folio}`).expect(200)).body.safety;
+    expect(await safety('L-0813')).toMatchObject({ code: 'BR-LAB-03' });
+    expect(await safety('L-0814')).toMatchObject({ code: 'BR-LAB-03' });
+    expect(await safety('L-0815')).toBeNull();
+  });
+
+  it('la consulta de alcance valida la ubicación y la fecha', async () => {
+    const server = app.getHttpServer();
+    await request(server)
+      .get('/api/locations/00000000-0000-4000-8000-000000000000/reach')
+      .query({ date: '2026-10-19' })
+      .expect(404);
+    await request(server)
+      .get(`/api/locations/${ids.loc('INV1-B-M1')}/reach`)
+      .query({ date: '19/10/2026' })
+      .expect(400);
+    await request(server)
+      .get(`/api/locations/${ids.loc('INV1-B-M1')}/reach`)
+      .query({ date: '2026-10-19', productId: 'no-existe' })
+      .expect(400);
+  });
+
   it('lista la bitácora de eventos', async () => {
     const res = await request(app.getHttpServer()).get('/api/events?limit=5').expect(200);
     expect(res.body.events).toHaveLength(5);

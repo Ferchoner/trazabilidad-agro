@@ -17,6 +17,7 @@ import {
   eventView,
   inventoryByLocation,
   inventoryByVariety,
+  laborReach,
   listLots,
   locationPath,
   lossesReport,
@@ -29,6 +30,7 @@ import {
   RegisterLotInput,
   TraceService,
 } from '../application/trace.service';
+import { isIsoDate } from '../domain/dates';
 import { EXCEL_2026_ROWS } from '../seed/excel-2026';
 
 const USER_HEADER = 'x-demo-user';
@@ -125,6 +127,22 @@ export class ApiController {
   @Get('labels')
   labels() {
     return labelsData(this.trace.current, this.trace.config);
+  }
+
+  /** A qué lotes alcanzaría una labor sobre esta ubicación (ADR-0012, T-019). No cambia nada. */
+  @Get('locations/:id/reach')
+  reach(
+    @Param('id') id: string,
+    @Query('date') date?: string,
+    @Query('productId') productId?: string,
+  ) {
+    const s = this.trace.current;
+    if (!s.locations.has(id)) throw new NotFoundException('La ubicación no existe.');
+    const day = date ?? this.trace.today();
+    if (!isIsoDate(day)) throw new InputError('La fecha debe tener el formato AAAA-MM-DD.');
+    if (productId !== undefined && !s.products.has(productId))
+      throw new InputError('El producto no está en el catálogo.');
+    return laborReach(s, id, day, productId);
   }
 
   /** Qué es un código leído con la pistola o la cámara (ADR-0014). No cambia nada. */

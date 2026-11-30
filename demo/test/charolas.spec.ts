@@ -4,7 +4,7 @@ import { CaptureInput } from '../src/application/trace.service';
 import { DomainError } from '../src/domain/errors';
 import { labelsData, resolveCode } from '../src/domain/labels';
 import { lotTrays, rebuild } from '../src/domain/projection';
-import { inventoryByLocation, lotDetail, trayView } from '../src/domain/queries';
+import { inventoryByLocation, laborReach, lotDetail, trayView } from '../src/domain/queries';
 import { TraceState } from '../src/domain/types';
 import { buildProductorASeed } from '../src/seed/productor-a';
 import { config, ids, makeService, snapshot } from './helpers';
@@ -290,6 +290,76 @@ describe('operaciones por charola (ADR-0024)', () => {
     expect(lot(s, 'L-0815').eventIds).not.toContain(appId);
     const detail = lotDetail(s, lot(s, 'L-0814'), service.config, service.today());
     expect(detail.safety?.code).toBe('BR-LAB-03');
+  });
+
+  describe('alcance de una labor sobre una tabla (T-019, ADR-0012)', () => {
+    it('lista los lotes con charolas en la tabla, con cuántas y hasta cuándo no se entregan', () => {
+      const { service } = makeService();
+      const reach = laborReach(
+        service.current,
+        ids.loc('INV2-B-M3'),
+        '2026-10-19',
+        ids.product('captan'),
+      );
+      expect(reach).toMatchObject({
+        code: 'INV2-B-M3',
+        path: 'Inv 2 › Sector B › Tabla M3',
+        date: '2026-10-19',
+        until: '2026-11-02',
+        lots: [{ folio: 'L-0818', trays: 4 }],
+      });
+    });
+
+    it('depende de la fecha de la operación: antes del movimiento la tabla no tenía charolas', () => {
+      const { service } = makeService();
+      const reach = laborReach(service.current, ids.loc('INV2-B-M3'), '2026-10-01');
+      expect(reach.lots).toEqual([]);
+      expect(reach.until).toBeNull();
+    });
+
+    it('sin intervalo conocido no da fecha de entrega (BR-LAB-02)', () => {
+      const { service } = makeService();
+      const reach = laborReach(
+        service.current,
+        ids.loc('INV2-B-M3'),
+        '2026-10-19',
+        ids.product('ajo'),
+      );
+      expect(reach.lots).toHaveLength(1);
+      expect(reach.until).toBeNull();
+      expect(reach.unknownInterval).toBe(true);
+    });
+
+    it('coincide con los lotes a los que el evento se liga, incluido un lote repartido', () => {
+      const { service } = makeService();
+      service.submit('jefe', [
+        lotEvent('LotTransferred', 'L-0813', {
+          toLocationId: ids.loc('INV1-B-M1'),
+          trays: ['L-0813-C19', 'L-0813-C20'],
+        }),
+      ]);
+      const reach = laborReach(service.current, ids.loc('INV1-B-M1'), '2026-10-19');
+      expect(reach.lots).toEqual([
+        { folio: 'L-0813', trays: 2 },
+        { folio: 'L-0814', trays: 18 },
+      ]);
+      const appId = randomUUID();
+      service.submit('jefe', [
+        {
+          id: appId,
+          type: 'ApplicationRecorded',
+          entityType: 'location',
+          entityId: ids.loc('INV1-B-M1'),
+          operatedAt: null,
+          payload: { productId: ids.product('captan'), dose: '2 g/L', reason: 'Preventivo' },
+        },
+      ]);
+      const linked = [...service.current.lots.values()]
+        .filter((l) => l.eventIds.includes(appId))
+        .map((l) => l.folio)
+        .sort();
+      expect(linked).toEqual(reach.lots.map((l) => l.folio));
+    });
   });
 
   it('reconoce el código de charola al escanear', () => {
