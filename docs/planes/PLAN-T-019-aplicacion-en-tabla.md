@@ -1,6 +1,6 @@
 # PLAN T-019: Registrar una aplicación sobre una sola tabla desde la ficha del lote
 
-Estado: **aprobado por Fernando el 2026-11-30** con el alcance de este plan; **implementado**, falta el ensayo en navegador.
+Estado: **aprobado por Fernando el 2026-11-30** con el alcance de este plan; **implementado** (PR #18) y **T-019 aprobada el 2026-11-30** tras el ensayo en navegador (§6).
 Origen: ensayo completo de T-014 del 2026-11-30 (`PLAN-T-014` §8). El dominio ya admite una aplicación sobre cualquier ubicación (ADR-0012) y una prueba lo cubre, pero la ficha solo ofrece "Este lote" o "Todo su sector". En el ensayo, la aplicación en una sola tabla solo se pudo registrar por la API.
 Decisiones relacionadas: ADR-0012 (labores sobre una ubicación se ligan a los lotes presentes), ADR-0024 (un lote puede estar en varias mesas), P-42 (bloquear solo las charolas tratadas: abierta, para el producto), BR-LAB-02, BR-LAB-03.
 
@@ -44,3 +44,19 @@ Decisiones relacionadas: ADR-0012 (labores sobre una ubicación se ligan a los l
 
 - **Aviso calculado con el estado de hoy:** el servidor lo calcula con los movimientos registrados hasta hoy. Una captura atrasada de un movimiento puede cambiar el alcance real; el evento siempre se liga con la regla al aplicarse (ADR-0013).
 - **Más opciones en el teléfono:** son tantas como tablas tenga el lote; en el caso Productor A, una o dos.
+
+## 6. Cierre (2026-11-30)
+
+Ensayo con `/ensayar-demo` sobre `main`, con base temporal, datos ficticios del caso Productor A y el usuario Jefe de invernadero. Antes se movió la charola L-0817-C01 a Inv 2 › B › M3 para que la tabla tuviera dos lotes.
+
+- **Opciones de "Sobre" en L-0818:** "Este lote", "Tabla M2 (12 de sus charolas)", "Tabla M3 (4 de sus charolas)" y "Todo su sector".
+- **Escaneo con el formulario abierto:**
+  - INV2-B-M3 elige M3 y avisa que alcanza a L-0817 (1 charola) y L-0818 (4 charolas), sin entregar hasta el 14 dic 2026;
+  - INV2-A-M2 avisa que no tiene charolas del lote y no cambia la elección.
+- **El aviso se recalcula:**
+  - con un producto sin intervalo de seguridad dice que los lotes quedan con advertencia;
+  - con la fecha del 1 oct dice que ese día no había lotes en la tabla.
+- **Escaneo con el formulario cerrado:** sigue llevando a "Mover a otra tabla".
+- **Al guardar:** se registra `ApplicationRecorded` sobre la tabla y solo L-0817 y L-0818 quedan en intervalo de seguridad.
+- **Consola:** sin errores.
+- **Sin equipo físico:** los escaneos se hicieron con el campo de escaneo, que se comporta como la pistola en modo teclado.
