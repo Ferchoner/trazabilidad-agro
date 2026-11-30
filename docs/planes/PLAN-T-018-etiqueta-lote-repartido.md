@@ -1,6 +1,6 @@
 # PLAN T-018: Ubicación en la etiqueta de un lote repartido en varias tablas (análisis)
 
-Estado: **implementado; P-43 cerrada por Fernando el 2026-11-30 con la opción C** (tabla de siembra). Falta que Fernando revise T-018.
+Estado: **implementado; P-43 cerrada por Fernando el 2026-11-30 con la opción C** (tabla de siembra). T-018 aprobada por Fernando al fusionar el PR #14 (2026-11-30).
 Origen: ensayo del demo con `/ensayar-demo` del 2026-11-30 (base temporal, datos ficticios del caso Productor A). Se movió la charola `L-0815-C05` de Inv 1 › Sector B › Tabla M2 a Inv 1 › Sector A › Tabla M1. La ficha mostró "Repartido en 2 tablas", pero la vista previa de la etiqueta del lote siguió diciendo solo "Inv 1 › Sector B › Tabla M2".
 Decisiones relacionadas: ADR-0023 (etiquetas), ADR-0024 (charolas; un lote puede estar en varias mesas), BR-LOT-11 (la ubicación sale de las transferencias, no de la etiqueta), `PLAN-T-013` §función 8 (contenido de la etiqueta de lote), T-013, T-014.
 
