@@ -25,7 +25,7 @@ Las decisiones pendientes (P-xx) están en `PROGRESS.md`. Una tarea BLOCKED indi
 | T-008 | Prueba técnica en una PC básica | IN_PROGRESS | — | Prototipo desechable que demuestre en la PC mínima: registro idempotente, reconstrucción, captura sin conexión desde teléfono, sincronización entre dos nodos e importación del Excel del Productor A, con tiempos medidos. Antecedente: exploración en Python + SQLite (`spikes/prototipo-python-sqlite`, 12 pruebas). Falta rehacerla con NestJS: mismo código contra PostgreSQL y SQLite, instalación del nodo local en Windows 10 sin compilar, consumo de memoria, sincronización nodo–servidor, reconstrucción con una semana de eventos atrasados (H-02) y bloques de folio por dispositivo (ADR-0010). PC de referencia: 2016, 4 GB, disco mecánico (H-11) |
 | T-009 | Definir piloto y KPIs | TODO | T-007 | Operación del piloto acotada; KPIs de `kit_consultor/03` con línea base del Productor A y meta (P-24) |
 | T-010 | Crear el repositorio y la CI mínima | IN_PROGRESS | T-001 | Repositorio con esta carpeta (ADR-0020), rama principal protegida y CI que corre pruebas y lint. La CI se activa con el primer proyecto de Node (T-100) |
-| T-011 | Llevar a la plataforma los hallazgos del caso Productor A | REVIEW | T-007 | H-01 a H-15 en `BUSINESS_RULES.md`, `REQUIREMENTS.md`, `DOMAIN_MODEL.md`, `DATABASE.md`, `SECURITY.md` y ADR, con la decisión de Fernando (2026-10-19) y su origen marcado |
+| T-011 | Llevar a la plataforma los hallazgos del caso Productor A | DONE (aprobada por Fernando el 2026-11-30) | T-007 | H-01 a H-15 en `BUSINESS_RULES.md`, `REQUIREMENTS.md`, `DOMAIN_MODEL.md`, `DATABASE.md`, `SECURITY.md` y ADR, con la decisión de Fernando (2026-10-19) y su origen marcado |
 
 ## 2. Fundaciones técnicas (sin lógica de negocio)
 
