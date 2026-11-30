@@ -32,6 +32,7 @@ Estado: borrador del Sprint 0 (T-004). Nombres en inglés (P-32). Se aprueba jun
 | `id` | UUID, único | Generado en el dispositivo |
 | `type`, `entity_type`, `entity_id` | texto | |
 | `occurred_at`, `recorded_at` | texto ISO UTC | ADR-0013 |
+| `operated_at` | texto YYYY-MM-DD, opcional | Fecha de la operación si no es la del momento; nula si se desconoce (BR-EVT-06, BR-INT-05; caso Productor A, H-02 y H-15) |
 | `user_id`, `device_id`, `node_origin`, `device_seq` | texto / entero | |
 | `location_id` | UUID, opcional | |
 | `payload`, `payload_version` | JSON, entero | |
@@ -42,7 +43,7 @@ Estado: borrador del Sprint 0 (T-004). Nombres en inglés (P-32). Se aprueba jun
 
 ### 3.2 `meta`
 
-Clave-valor: bloques de folio asignados por dispositivo y siguiente folio de cada bloque (ADR-0010), último orden aplicado, versión del esquema.
+Clave-valor: bloques de folio asignados por dispositivo y siguiente folio de cada bloque (ADR-0010; caso Productor A, H-03 y H-04), último orden aplicado, versión del esquema.
 
 ### 3.3 `sync_peers`, `sync_log`
 
@@ -63,7 +64,7 @@ Campos del aggregate `Lot` (`DOMAIN_MODEL.md`). `folio` único. Restricciones: c
 `id` determinista por código, `code` único, `cavities`, `lot_id` (nulo si libre), `location_id`.
 
 ### 4.5 `lot_genealogy`
-`parent_id`, `child_id`, `event_id`, `kind` (SPLIT, RESEED; MERGE pendiente P-15), `quantity`. En RESEED el padre es el lote que aporta y el hijo el que recibe (BR-CHA-04).
+`parent_id`, `child_id`, `event_id`, `kind` (SPLIT, RESEED; MERGE pendiente P-15), `quantity`. En RESEED el padre es el lote que aporta y el hijo el que recibe (BR-CHA-04; caso Productor A, H-01).
 
 ### 4.6 `lot_events`
 Vínculo lote–evento con `via` (DIRECT, LOCATION, GENEALOGY), para la trazabilidad hacia atrás.
@@ -72,10 +73,10 @@ Vínculo lote–evento con `via` (DIRECT, LOCATION, GENEALOGY), para la trazabil
 `code` único, `technology`, `entity_type`, `entity_id`.
 
 ### 4.8 `applications`
-Por evento y lote: producto, ingrediente, dosis, intervalo (nulo si es desconocido), fecha y fecha libre. Catálogo `products` con intervalo opcional (BR-LAB-02).
+Por evento y lote: producto, ingrediente, dosis, intervalo (nulo si es desconocido), fecha y fecha libre. Catálogo `products` con intervalo opcional (BR-LAB-02; caso Productor A, H-06).
 
 ### 4.9 `dispatches`
-Por evento: cliente, pedido y fecha; `dispatch_lines` con lote y cantidad por línea (BR-ENT-02).
+Por evento: cliente, pedido y fecha; `dispatch_lines` con lote y cantidad por línea (BR-ENT-02; caso Productor A, H-07).
 
 ## 5. Pendientes
 
