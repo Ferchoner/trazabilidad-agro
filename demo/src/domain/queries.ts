@@ -44,6 +44,17 @@ function userName(config: ProducerConfig, id: string): string {
   return config.users.find((u) => u.id === id)?.name ?? id;
 }
 
+/**
+ * Ubicación que lleva la etiqueta del lote (P-43, T-018): la tabla de siembra, que nunca deja de
+ * ser verdad aunque el lote se mueva o se reparta. La ubicación actual se consulta escaneando.
+ */
+export function lotLabelLocation(state: TraceState, lot: Lot): string {
+  if (lot.sowingLocationId) return `Sembrado en ${locationPath(state, lot.sowingLocationId)}`;
+  if (lot.sowingDate === null && lot.locationId)
+    return `Planificado en ${locationPath(state, lot.locationId)}`;
+  return '';
+}
+
 export function lotView(state: TraceState, lot: Lot, config: ProducerConfig, today: string) {
   const variety = state.varieties.get(lot.varietyId);
   const material = lot.plantMaterialId ? state.materials.get(lot.plantMaterialId) : undefined;
@@ -83,6 +94,7 @@ export function lotView(state: TraceState, lot: Lot, config: ProducerConfig, tod
     location: loc
       ? { id: loc.id, code: loc.code, level: loc.level, path: locationPath(state, loc.id) }
       : null,
+    labelLocation: lotLabelLocation(state, lot),
     ...traySummary(state, lot),
     safety: block ? { code: block.code, message: block.message } : null,
     deliverable,

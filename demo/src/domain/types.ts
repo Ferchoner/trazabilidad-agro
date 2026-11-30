@@ -186,6 +186,8 @@ export interface Lot {
   sowingDate: string | null;
   endedAt: string | null;
   locationId: string | null;
+  /** Tabla donde se sembró; no cambia con los movimientos. Es la que lleva la etiqueta (P-43). */
+  sowingLocationId: string | null;
   /** Ubicaciones en el tiempo, por fecha de la operación (BR-LOT-11). */
   locationHistory: { locationId: string; from: string; eventId: string }[];
   losses: LotLoss[];

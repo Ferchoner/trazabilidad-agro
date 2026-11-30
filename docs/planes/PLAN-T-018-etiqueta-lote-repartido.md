@@ -1,6 +1,6 @@
 # PLAN T-018: Ubicación en la etiqueta de un lote repartido en varias tablas (análisis)
 
-Estado: **análisis; espera la decisión P-43 de Fernando**. No se implementa nada hasta cerrarla.
+Estado: **implementado; P-43 cerrada por Fernando el 2026-11-30 con la opción C** (tabla de siembra). Falta que Fernando revise T-018.
 Origen: ensayo del demo con `/ensayar-demo` del 2026-11-30 (base temporal, datos ficticios del caso Productor A). Se movió la charola `L-0815-C05` de Inv 1 › Sector B › Tabla M2 a Inv 1 › Sector A › Tabla M1. La ficha mostró "Repartido en 2 tablas", pero la vista previa de la etiqueta del lote siguió diciendo solo "Inv 1 › Sector B › Tabla M2".
 Decisiones relacionadas: ADR-0023 (etiquetas), ADR-0024 (charolas; un lote puede estar en varias mesas), BR-LOT-11 (la ubicación sale de las transferencias, no de la etiqueta), `PLAN-T-013` §función 8 (contenido de la etiqueta de lote), T-013, T-014.
 
@@ -35,7 +35,7 @@ Decisiones relacionadas: ADR-0023 (etiquetas), ADR-0024 (charolas; un lote puede
 
 **Recomendación: C.** La etiqueta es papel fijo y la ubicación del lote cambia; solo un dato histórico se mantiene verdadero. Para el lote recién sembrado, C imprime lo mismo que hoy. Si la etiqueta se reimprime tras un movimiento, dice honestamente dónde se sembró, y la ubicación actual se obtiene escaneando.
 
-## 5. Plan de implementación (con la opción C; se ajusta si Fernando elige otra)
+## 5. Plan de implementación (opción C)
 
 1. **Dominio:** exponer la ubicación de siembra del lote, la primera entrada de `lot.locationHistory`, que fija `LotSown` (`projection.ts:432`). Para un lote planificado sin sembrar, la ubicación planificada o "—".
 2. **Datos de la etiqueta:** usar esa ubicación en `labelsData` (`labels.ts`) y en la vista del lote que consume `lotLabelItem` (`app.js:330`), y borrar el uso de `lot.location.path` en la etiqueta.
