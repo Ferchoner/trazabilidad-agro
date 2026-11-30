@@ -50,7 +50,7 @@ Pedidos y reservas (Fase 4), insumos (Fase 3), conectores ERP/SAP (Fase 5), RFID
 
 ## Blocked
 
-Nada bloqueado.
+- T-018 Ubicación en la etiqueta de un lote repartido: análisis en `planes/PLAN-T-018-etiqueta-lote-repartido.md`; espera P-43.
 
 ## Pending Decisions
 
@@ -89,6 +89,7 @@ No bloquean el Sprint 0.
 | P-21 | Reconciliación inventario operativo vs. financiero | Fase 4 |
 | P-23 | Reportes mínimos del MVP (ya incluye la ficha de lote, UC-REP-04) | T-129 |
 | P-24 | KPIs del piloto y metas | T-009 |
+| P-43 | Qué ubicación lleva la etiqueta de lote: todas las tablas actuales, la principal y cuántas más, la de siembra ("Sembrado en", recomendada) o ninguna (`planes/PLAN-T-018-etiqueta-lote-repartido.md` §4). Decide Fernando | T-018 |
 
 ### API e integración
 
