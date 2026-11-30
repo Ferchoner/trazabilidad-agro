@@ -31,8 +31,10 @@ En Windows: doble clic en `INICIAR_DEMO.bat`.
 - La etiqueta de lote lleva la tabla de siembra ("Sembrado en …"; si el lote está planificado, "Planificado en …"), no la ubicación actual: el papel se queda donde se pegó y el lote se mueve o se reparte por charolas. La ubicación actual se consulta escaneando el folio (P-43, T-018).
 - Formatos: térmica 100 × 50 mm, rollo térmico de 80 mm (80 × 50), rollo térmico de 58 mm (58 × 40) y hoja carta con 10 etiquetas de 4 × 2 pulgadas. Se imprime con el diálogo del sistema: elegir la impresora, márgenes "Ninguno" y escala 100 %. En una térmica, el tamaño de papel del controlador debe coincidir con el formato.
 - Cada impresión queda como evento `LabelPrinted` en la historia del lote; las de varias charolas de un lote van en un solo evento.
-- Pistola USB o Bluetooth en modo teclado (con Enter al final): funciona en cualquier pantalla sin instalar nada. Lote → abre su ficha; charola → abre su mapa de cavidades; en la ficha, charola del lote → la marca para mover o imprimir y tabla → destino del movimiento; en Registrar lote, tabla → ubicación; en Entregas, charola → se suma con sus plántulas a la línea de su lote, y lote → nueva línea; en Etiquetas, lo agrega a la impresión. Sin pistola, el código se escribe en "Escanear o escribir código" y Enter.
+- Pistola USB o Bluetooth en modo teclado (con Enter al final): funciona en cualquier pantalla sin instalar nada. Lote → abre su ficha; charola → abre su mapa de cavidades; en la ficha, charola del lote → la marca para mover o imprimir y tabla → destino del movimiento (con "Registrar aplicación" abierto, la tabla sobre la que se aplica); en Registrar lote, tabla → ubicación; en Entregas, charola → se suma con sus plántulas a la línea de su lote, y lote → nueva línea; en Etiquetas, lo agrega a la impresión. Sin pistola, el código se escribe en "Escanear o escribir código" y Enter.
 - Cámara: solo en navegadores con lector de códigos (Chrome o Edge en Android y macOS) y en contexto seguro (`127.0.0.1` o HTTPS, P-06).
+
+- Aplicación sobre una sola tabla: en la ficha, "Registrar aplicación" ofrece el lote, cada tabla donde el lote tiene charolas y todo su sector. Con el formulario abierto, escanear la etiqueta de la tabla la elige, y antes de guardar se ve a qué lotes alcanza y hasta cuándo no se entregan (ADR-0012, T-019).
 
 ## Qué muestra
 

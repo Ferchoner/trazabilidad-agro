@@ -34,6 +34,7 @@ Sprint 0 — Discovery and Architecture, desde el 2026-10-18 (`SPRINT.md`). Sin 
 
 ## Review
 
+- T-019 Aplicación sobre una sola tabla desde la ficha del lote (plan: `planes/PLAN-T-019-aplicacion-en-tabla.md`): opción por tabla, elección por escaneo y aviso de alcance calculado por el servidor con la regla del evento; 76 pruebas en verde (70 antes). Falta el ensayo en navegador con `/ensayar-demo`.
 - T-012 Demo para futuros clientes en `demo/`: NestJS 11 y SQLite local con los datos ficticios del Productor A; 33 pruebas en verde y recorrido en navegador de PC y teléfono. Guía en Word en la carpeta compartida (`demo/`). Siguiente paso: Fernando lo presenta y se decide si va a un hosting (ADR-0021).
 - T-013 Demo con aspecto de producto, escáner e impresión de etiquetas: 45 pruebas en verde (33 antes); recorrido en navegador con pistola simulada; las etiquetas impresas a PDF se leen con un decodificador independiente. Falta probar con pistola e impresora reales.
 - T-014 Demo por charola y mapa de cavidades (ADR-0024): 121 charolas del caso con los mismos totales, movimientos, pérdidas, resiembras, entregas y etiquetas por charola, inventario hasta charola y cantidad prellenada con el máximo; 63 pruebas en verde (45 antes); recorrido en navegador de PC y teléfono sin errores, y las etiquetas de charola impresas a PDF se leen con un decodificador independiente.

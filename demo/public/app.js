@@ -668,7 +668,7 @@ const views = {
         </div>
       </div>
       ${lot.trayList.length ? '<div class="panel" id="trays-panel"></div>' : ''}
-      ${terminal ? '' : `<div class="panel"><h2>Registrar</h2><p class="muted small">Aparecen las operaciones que permite tu usuario. Para mover el lote, escanea la etiqueta de la ${esc(config.levels.TABLE.toLowerCase())} destino; para mover solo algunas charolas, márcalas o escanéalas antes.</p><div class="action-list" id="actions"></div></div>`}
+      ${terminal ? '' : `<div class="panel"><h2>Registrar</h2><p class="muted small">Aparecen las operaciones que permite tu usuario. Para mover el lote, escanea la etiqueta de la ${esc(config.levels.TABLE.toLowerCase())} destino; para mover solo algunas charolas, márcalas o escanéalas antes. Para aplicar sobre una sola ${esc(config.levels.TABLE.toLowerCase())}, abre Registrar aplicación y escanea su etiqueta.</p><div class="action-list" id="actions"></div></div>`}
       <div class="panel">
         <h2>Historia del lote</h2>
         <p class="muted small">Eventos del lote y de su ubicación (en azul), en el orden en que se aplican. La fecha de la operación puede ser anterior a la de captura.</p>
@@ -720,6 +720,21 @@ const views = {
         return true;
       }
       if (r.kind !== 'location') return false;
+      // Con "Registrar aplicación" abierto, la tabla escaneada es sobre dónde se aplica (T-019).
+      const apply = $app.querySelector('details[data-action="apply"]');
+      if (apply?.open) {
+        const form = apply.querySelector('form');
+        const value =
+          r.level === 'SECTOR' && r.id === sectorOf(lot.location?.id) ? 'sector' : `loc:${r.id}`;
+        if (![...form.target.options].some((o) => o.value === value)) {
+          toast(`${r.path} no tiene charolas de este lote.`, true);
+          return true;
+        }
+        form.target.value = value;
+        form.target.dispatchEvent(new Event('change'));
+        toast(`Aplicación sobre ${r.path}. Revisa a qué lotes alcanza y guarda.`);
+        return true;
+      }
       const move = $app.querySelector('details[data-action="move"]');
       if (!move) return false;
       if (r.level !== 'TABLE') {
@@ -1435,20 +1450,35 @@ function renderLotActions(lot) {
       `<label class="field">Producto<select name="productId">${catalog.products.map((p) => `<option value="${p.id}">${esc(p.name)} · ${p.safetyIntervalDays === null ? 'intervalo PENDIENTE' : `${p.safetyIntervalDays} días`}</option>`).join('')}</select></label>
        <label class="field">Dosis<input name="dose" required placeholder="2 g/L"></label>
        <label class="field">Motivo<input name="reason" required placeholder="Preventivo"></label>
-       <label class="field">Sobre<select name="target"><option value="lot">Este lote</option>${lot.location ? `<option value="sector">Todo su sector (se liga a los lotes presentes)</option>` : ''}</select></label>${dateField()}`,
+       <label class="field">Sobre<select name="target"><option value="lot">Este lote</option>${lot.locations
+         .map(
+           (x) =>
+             `<option value="loc:${esc(x.id)}">${esc(x.path)} (${x.trays === 1 ? '1 de sus charolas' : `${x.trays} de sus charolas`}; se liga a los lotes presentes)</option>`,
+         )
+         .join(
+           '',
+         )}${lot.location ? `<option value="sector">Todo su sector (se liga a los lotes presentes)</option>` : ''}</select></label>${dateField()}
+       <p class="small field-hint" data-reach aria-live="polite"></p>`,
       (d) => {
-        const sectorId = sectorOf(lot.location?.id);
-        const onSector = d.target === 'sector' && sectorId;
+        const locationId = applicationTarget(lot, d.target);
         const product = catalog.products.find((p) => p.id === d.productId);
         if (product?.safetyIntervalDays === null)
           toast('El producto no tiene intervalo de seguridad: se registra con advertencia.');
         return capture(
           'ApplicationRecorded',
-          onSector ? 'location' : 'lot',
-          onSector ? sectorId : lot.id,
+          locationId ? 'location' : 'lot',
+          locationId ?? lot.id,
           { productId: d.productId, dose: d.dose, reason: d.reason },
           d.operatedAt,
         );
+      },
+      'apply',
+      (form) => {
+        const update = () => updateReach(lot, form);
+        ['target', 'productId', 'operatedAt'].forEach((name) =>
+          form[name]?.addEventListener('change', update),
+        );
+        update();
       },
     ]);
   }
@@ -1518,6 +1548,52 @@ function renderLotActions(lot) {
       route();
     });
   });
+}
+
+/** Ubicación sobre la que se registra la aplicación; null si es sobre el lote. */
+function applicationTarget(lot, target) {
+  if (target === 'sector') return sectorOf(lot.location?.id);
+  if (target?.startsWith('loc:')) return target.slice(4);
+  return null;
+}
+
+/**
+ * A qué lotes alcanza una aplicación sobre una tabla o el sector (ADR-0012, T-019). Lo calcula el
+ * servidor con la misma regla que liga el evento, en la fecha de la operación elegida.
+ */
+let reachSeq = 0;
+async function updateReach(lot, form) {
+  const el = form.querySelector('[data-reach]');
+  if (!el) return;
+  const locationId = applicationTarget(lot, form.target.value);
+  if (!locationId) {
+    el.textContent = '';
+    return;
+  }
+  const seq = ++reachSeq;
+  const query = new URLSearchParams({ productId: form.productId.value });
+  if (form.operatedAt?.value) query.set('date', form.operatedAt.value);
+  try {
+    const r = await api(`/locations/${encodeURIComponent(locationId)}/reach?${query}`);
+    if (seq !== reachSeq) return;
+    if (!r.lots.length) {
+      el.textContent = `Ese día no había lotes en ${r.path}: la aplicación no se liga a ninguno.`;
+      return;
+    }
+    const lots = joinList(
+      r.lots.map((l) => `${l.folio} (${l.trays === 1 ? '1 charola' : `${l.trays} charolas`})`),
+    );
+    const product = catalog.products.find((p) => p.id === form.productId.value);
+    const block = r.until
+      ? ` Con ${product?.name ?? 'este producto'} no se entregan hasta el ${fmtDate(r.until)}.`
+      : r.unknownInterval
+        ? ' El producto no tiene intervalo de seguridad: quedan con advertencia.'
+        : '';
+    el.textContent = `Alcanza a ${r.lots.length === 1 ? 'un lote' : `${r.lots.length} lotes`} en ${r.path}: ${lots}.${block}`;
+  } catch (err) {
+    if (err instanceof StaleView) return;
+    if (seq === reachSeq) el.textContent = err.message;
+  }
 }
 
 /** Lo que se mueve: el lote completo o las charolas marcadas. */
