@@ -28,6 +28,7 @@ En Windows: doble clic en `INICIAR_DEMO.bat`.
 ## Etiquetas y lector de códigos (ADR-0014, ADR-0023)
 
 - Etiquetas de lote (código = folio), de charola (código = `L-0818-C05`, ADR-0024) y de tabla (código = `INV1-A-M1`) con Code 128, generadas en el navegador sin Internet.
+- La etiqueta de lote lleva la tabla de siembra ("Sembrado en …"; si el lote está planificado, "Planificado en …"), no la ubicación actual: el papel se queda donde se pegó y el lote se mueve o se reparte por charolas. La ubicación actual se consulta escaneando el folio (P-43, T-018).
 - Formatos: térmica 100 × 50 mm, rollo térmico de 80 mm (80 × 50), rollo térmico de 58 mm (58 × 40) y hoja carta con 10 etiquetas de 4 × 2 pulgadas. Se imprime con el diálogo del sistema: elegir la impresora, márgenes "Ninguno" y escala 100 %. En una térmica, el tamaño de papel del controlador debe coincidir con el formato.
 - Cada impresión queda como evento `LabelPrinted` en la historia del lote; las de varias charolas de un lote van en un solo evento.
 - Pistola USB o Bluetooth en modo teclado (con Enter al final): funciona en cualquier pantalla sin instalar nada. Lote → abre su ficha; charola → abre su mapa de cavidades; en la ficha, charola del lote → la marca para mover o imprimir y tabla → destino del movimiento; en Registrar lote, tabla → ubicación; en Entregas, charola → se suma con sus plántulas a la línea de su lote, y lote → nueva línea; en Etiquetas, lo agrega a la impresión. Sin pistola, el código se escribe en "Escanear o escribir código" y Enter.

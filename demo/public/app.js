@@ -336,7 +336,7 @@ function lotLabelItem(lot) {
     sowingDate: lot.sowingDate,
     quantity: lot.initialQty || lot.plannedQty,
     trays: lot.trays,
-    location: lot.location?.path ?? '',
+    location: lot.labelLocation ?? '',
   };
 }
 

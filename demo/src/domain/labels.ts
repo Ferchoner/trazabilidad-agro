@@ -3,7 +3,7 @@
 
 import { LABEL_FORMATS } from './label-formats';
 import { lotTrays } from './projection';
-import { locationPath, stageLabel } from './queries';
+import { locationPath, lotLabelLocation, stageLabel } from './queries';
 import { ProducerConfig, TERMINAL_STAGES, TraceState } from './types';
 
 /** Code 128 juego B: caracteres ASCII imprimibles. */
@@ -73,7 +73,7 @@ export function labelsData(state: TraceState, config: ProducerConfig) {
       sowingDate: l.sowingDate,
       quantity: l.sowingDate ? l.initialQty : l.plannedQty,
       trays: l.trays,
-      location: l.locationId ? locationPath(state, l.locationId) : '',
+      location: lotLabelLocation(state, l),
       prints: prints(state, l.id, config),
     }));
   const locations = [...state.locations.values()]

@@ -2,7 +2,7 @@
 import { randomUUID } from 'node:crypto';
 import { CaptureInput } from '../src/application/trace.service';
 import { DomainError } from '../src/domain/errors';
-import { resolveCode } from '../src/domain/labels';
+import { labelsData, resolveCode } from '../src/domain/labels';
 import { lotTrays, rebuild } from '../src/domain/projection';
 import { inventoryByLocation, lotDetail, trayView } from '../src/domain/queries';
 import { TraceState } from '../src/domain/types';
@@ -340,5 +340,57 @@ describe('operaciones por charola (ADR-0024)', () => {
     expect(snapshot(service.rebuildFromStore())).toBe(incremental);
     const shuffled = [...store.all()].sort(() => Math.random() - 0.5);
     expect(snapshot(rebuild(shuffled, service.config))).toBe(incremental);
+  });
+});
+
+describe('ubicación en la etiqueta del lote (P-43, T-018)', () => {
+  /** Texto de ubicación de la etiqueta de un lote, por los dos caminos que la arman. */
+  function labelText(
+    state: TraceState,
+    folio: string,
+    svc: ReturnType<typeof makeService>['service'],
+  ) {
+    const fromLabels = labelsData(state, svc.config).lots.find((l) => l.folio === folio)!.location;
+    const fromDetail = lotDetail(state, lot(state, folio), svc.config, svc.today()).labelLocation;
+    expect(fromDetail).toBe(fromLabels);
+    return fromLabels;
+  }
+
+  it('el lote repartido del caso lleva su tabla de siembra', () => {
+    const { service } = makeService();
+    expect(labelText(service.current, 'L-0818', service)).toBe(
+      'Sembrado en Inv 2 › Sector B › Tabla M2',
+    );
+  });
+
+  it('sigue con la tabla de siembra cuando la mayoría de las charolas se va a otra tabla', () => {
+    const { service } = makeService();
+    const codes = Array.from({ length: 10 }, (_, i) => `L-0815-C${String(i + 1).padStart(2, '0')}`);
+    service.submit('jefe', [
+      lotEvent('LotTransferred', 'L-0815', { toLocationId: ids.loc('INV1-A-M1'), trays: codes }),
+    ]);
+    const s = service.current;
+    // La tabla principal cambió, pero la etiqueta no imprime una ubicación que se desactualiza.
+    expect(lot(s, 'L-0815').locationId).toBe(ids.loc('INV1-A-M1'));
+    expect(labelText(s, 'L-0815', service)).toBe('Sembrado en Inv 1 › Sector B › Tabla M2');
+  });
+
+  it('sigue con la tabla de siembra cuando se mueve el lote completo', () => {
+    const { service } = makeService();
+    service.submit('jefe', [
+      lotEvent('LotTransferred', 'L-0814', { toLocationId: ids.loc('INV1-B-M3') }),
+    ]);
+    const s = service.current;
+    expect(lot(s, 'L-0814').locationId).toBe(ids.loc('INV1-B-M3'));
+    expect(labelText(s, 'L-0814', service)).toBe('Sembrado en Inv 1 › Sector B › Tabla M1');
+  });
+
+  it('un lote planificado lleva la tabla prevista y la reconstrucción da lo mismo', () => {
+    const { service } = makeService();
+    expect(labelText(service.current, 'L-0821', service)).toBe(
+      'Planificado en Inv 1 › Sector A › Tabla M1',
+    );
+    const rebuilt = service.rebuildFromStore();
+    expect(labelText(rebuilt, 'L-0818', service)).toBe('Sembrado en Inv 2 › Sector B › Tabla M2');
   });
 });

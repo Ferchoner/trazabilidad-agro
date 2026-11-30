@@ -37,7 +37,7 @@ Nada de esto impone tecnología al productor (regla 17): el AS-IS dice que el fo
 
 | # | Función |
 |---|---|
-| 8 | **Etiqueta de lote**: folio grande, código de barras Code 128 del folio, variedad, fecha de siembra, tabla y cantidad sembrada |
+| 8 | **Etiqueta de lote**: folio grande, código de barras Code 128 del folio, variedad, fecha de siembra, tabla (desde T-018, la tabla de siembra: "Sembrado en", P-43) y cantidad sembrada |
 | 9 | **Etiqueta de ubicación** para cada tabla (por ejemplo `INV1-A-M1`), para escanear el destino de un movimiento |
 | 10 | Imprimir desde la ficha del lote, al terminar de registrar un lote ("Imprimir etiqueta") y desde una pantalla **Etiquetas** (varios lotes o todas las tablas de un invernadero) |
 | 11 | Cuatro formatos, se elige al imprimir: térmica de 100 × 50 mm, rollo térmico de 80 mm (80 × 50 mm), rollo térmico de 58 mm (58 × 40 mm, versión compacta) y hoja carta con varias etiquetas |

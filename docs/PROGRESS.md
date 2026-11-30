@@ -33,6 +33,7 @@ Sprint 0 — Discovery and Architecture, desde el 2026-10-18 (`SPRINT.md`). Sin 
 
 - T-012 Demo para futuros clientes en `demo/`: NestJS 11 y SQLite local con los datos ficticios del Productor A; 33 pruebas en verde y recorrido en navegador de PC y teléfono. Guía en Word en la carpeta compartida (`demo/`). Siguiente paso: Fernando lo presenta y se decide si va a un hosting (ADR-0021).
 - T-013 Demo con aspecto de producto, escáner e impresión de etiquetas: 45 pruebas en verde (33 antes); recorrido en navegador con pistola simulada; las etiquetas impresas a PDF se leen con un decodificador independiente. Falta probar con pistola e impresora reales.
+- T-018 La etiqueta de lote lleva la tabla de siembra ("Sembrado en", P-43): mismo texto en la ficha y en Etiquetas, cabe en los cuatro formatos; 70 pruebas en verde (66 antes) y vista previa revisada en navegador. Falta que Fernando lo revise.
 - T-014 Demo por charola y mapa de cavidades (ADR-0024): 121 charolas del caso con los mismos totales, movimientos, pérdidas, resiembras, entregas y etiquetas por charola, inventario hasta charola y cantidad prellenada con el máximo; 63 pruebas en verde (45 antes); recorrido en navegador de PC y teléfono sin errores, y las etiquetas de charola impresas a PDF se leen con un decodificador independiente.
 - T-017 Agente `revisor-de-cambios` y skills `verificar-cambio`, `verificar-trazabilidad` y `ensayar-demo` de Claude Code en `.claude/` (PR #12). Solo se ejecutan al invocarlas; no cambian el demo.
 
@@ -114,6 +115,7 @@ No bloquean el Sprint 0.
 | P-03 | Despliegue y motor | Híbrido: servidor PostgreSQL con una base por productor y nodo local SQLite (ADR-0007, ADR-0008), 2026-10-19 |
 | P-02 | Repositorio | Uno solo: `Ferchoner/trazabilidad-agro` en GitHub (ADR-0020), 2026-10-19 |
 | P-09 | Demo para futuros clientes | NestJS local en `demo/`, sin hosting hasta presentarlo (ADR-0021), 2026-10-19 |
+| P-43 | Ubicación en la etiqueta de lote | La tabla de siembra ("Sembrado en"; planificado: "Planificado en"), opción C de `planes/PLAN-T-018-etiqueta-lote-repartido.md`; la ubicación actual se consulta escaneando. Decidido por Fernando el 2026-11-30 |
 | P-22 | Reservas y pedidos | Reservas en Fase 4 (BR-ENT-04); una entrega puede tener varios lotes por pedido (BR-ENT-02), 2026-10-19 |
 
 ## Notas

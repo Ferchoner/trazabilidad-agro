@@ -418,6 +418,7 @@ const handlers: Record<string, Handler> = {
       sowingDate: null,
       endedAt: null,
       locationId,
+      sowingLocationId: null,
       locationHistory: [],
       losses: [],
       dispatches: [],
@@ -458,6 +459,7 @@ const handlers: Record<string, Handler> = {
     lot.currentQty = quantity;
     lot.sowingDate = date;
     lot.locationId = loc.id;
+    lot.sowingLocationId = loc.id;
     lot.locationHistory = [{ locationId: loc.id, from: date, eventId: e.id }];
     // Charolas llenas en orden; la última puede ir incompleta (BR-CHA-01, BR-CHA-03).
     let remaining = quantity;
