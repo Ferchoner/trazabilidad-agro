@@ -106,6 +106,8 @@ No bloquean el Sprint 0.
 | P-40 | Autenticación local (PIN o contraseña) y clave de sincronización | T-109 |
 | P-41 | Datos personales: aviso y conservación | T-127 |
 | P-42 | Una aplicación en una mesa: bloquear la entrega de todo el lote con alguna charola ahí (lo que hace el demo, ADR-0024) o solo de las charolas tratadas | T-123 |
+| P-44 | Demo publicado (ADR-0025): mostrar o no una línea discreta de "datos de ejemplo" en el inicio de sesión, ya que el prospecto lo abre sin consultor (ADR-0022 la quitó para presentaciones) | T-020 |
+| P-45 | `trazeed.com` con dominio propio en el hosting (DNS, carpeta y SSL) o seguir con la redirección a `shplastics.com.mx/trazeed/` | T-020 |
 
 ### Decisiones cerradas
 
@@ -114,7 +116,7 @@ No bloquean el Sprint 0.
 | P-01 | Stack | TypeScript y NestJS (ADR-0007), 2026-10-18 |
 | P-03 | Despliegue y motor | Híbrido: servidor PostgreSQL con una base por productor y nodo local SQLite (ADR-0007, ADR-0008), 2026-10-19 |
 | P-02 | Repositorio | Uno solo: `Ferchoner/trazabilidad-agro` en GitHub (ADR-0020), 2026-10-19 |
-| P-09 | Demo para futuros clientes | NestJS local en `demo/`, sin hosting hasta presentarlo (ADR-0021), 2026-10-19 |
+| P-09 | Demo para futuros clientes | NestJS local en `demo/`, sin hosting hasta presentarlo (ADR-0021), 2026-10-19; publicado en el hosting estático como página que corre en el navegador (ADR-0025), 2026-12-14 |
 | P-43 | Ubicación en la etiqueta de lote | La tabla de siembra ("Sembrado en"; planificado: "Planificado en"), opción C de `planes/PLAN-T-018-etiqueta-lote-repartido.md`; la ubicación actual se consulta escaneando. Decidido por Fernando el 2026-11-30 |
 | P-22 | Reservas y pedidos | Reservas en Fase 4 (BR-ENT-04); una entrega puede tener varios lotes por pedido (BR-ENT-02), 2026-10-19 |
 

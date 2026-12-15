@@ -1,11 +1,12 @@
 import { DatabaseSync } from 'node:sqlite';
 import { TraceEvent } from '../domain/types';
+import { EventLog } from './event-log';
 
 /**
  * Almacén de eventos en SQLite (ADR-0005, ADR-0008). Solo agrega; nunca edita ni borra,
  * salvo `reset`, que regresa el demo a sus datos iniciales (ADR-0021).
  */
-export class EventStore {
+export class EventStore implements EventLog {
   private readonly db: DatabaseSync;
 
   constructor(path: string) {
