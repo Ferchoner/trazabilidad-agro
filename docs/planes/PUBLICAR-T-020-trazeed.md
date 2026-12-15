@@ -55,6 +55,8 @@ En el panel de tu proveedor del dominio `trazeed.com`, en la redirección o el r
 
 ## 5. trazeed.com con dominio propio (fase 2, P-45)
 
+Descartado por ahora (Fernando, 2026-12-14): agregar el dominio al hosting tiene costo adicional, así que se sigue con la redirección de la fase 1. Los pasos quedan por si se retoma.
+
 Para que en la barra se vea `trazeed.com` y no `shplastics.com.mx`:
 
 1. En el panel del hosting (parece 20i, StackCP), agrega `trazeed.com` al paquete de shplastics como dominio adicional o crea un paquete aparte para trazeed.

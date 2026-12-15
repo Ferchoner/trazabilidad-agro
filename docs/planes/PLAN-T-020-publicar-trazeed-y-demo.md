@@ -147,5 +147,5 @@ Fernando subió la carpeta `trazeed/` por FTP. Verificación en el hosting real:
 - El `.htaccess` se aplica: todas las respuestas de `/trazeed/` llevan la CSP y `nosniff`, y el propio `.htaccess` no se puede descargar (404).
 - El sitio de SHPlastics no cambió.
 
-Fernando lo dio por bueno ("funciona como se espera"). Quedan abiertas P-44 (aviso de datos de ejemplo en el demo publicado) y P-45 (dominio propio de `trazeed.com`), y cambiar el destino de la redirección de `trazeed.com` (guía §4).
+Fernando lo dio por bueno ("funciona como se espera"). Queda abierta P-44 (aviso de datos de ejemplo en el demo publicado) y cambiar el destino de la redirección de `trazeed.com` (guía §4). P-45 se cerró: sin dominio propio en el hosting por el costo adicional; se trabaja con la redirección.
 
