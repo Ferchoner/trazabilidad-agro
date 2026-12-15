@@ -3,13 +3,14 @@ import { applyEvent, compareEvents, rebuild } from '../domain/projection';
 import { nextFolio, todayFor } from '../domain/queries';
 import { EntityType, EventType, ProducerConfig, TraceEvent, TraceState } from '../domain/types';
 import { Clock } from '../platform/clock';
-import { EventStore } from '../platform/event-store';
+import { EventLog } from '../platform/event-log';
 import { isUuid, newId } from '../platform/ids';
 import { buildEvent, EventDraft, eventHash } from './event-factory';
 
 export class PermissionError extends Error {}
 export class IdempotencyConflict extends Error {}
 export class InputError extends Error {}
+export class NotFoundError extends Error {}
 
 /** Tipos que se capturan desde la interfaz; el catálogo del caso viene de la carga inicial. */
 export const CAPTURE_TYPES: EventType[] = [
@@ -71,7 +72,7 @@ export class TraceService {
   private state: TraceState;
 
   constructor(
-    private readonly store: EventStore,
+    private readonly store: EventLog,
     readonly config: ProducerConfig,
     private readonly clock: Clock,
     private readonly seed: (config: ProducerConfig) => TraceEvent[],

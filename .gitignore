@@ -2,6 +2,7 @@
 node_modules/
 dist/
 coverage/
+demo/dist-web/
 
 # Configuración local y secretos (SECURITY.md)
 .env

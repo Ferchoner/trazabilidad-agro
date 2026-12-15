@@ -1,6 +1,6 @@
 # PLAN T-020: Publicar trazeed.com ("Próximamente") y el demo en el hosting estático
 
-Estado: **propuesto, pendiente de aprobación de Fernando**. No se escribe código ni se sube nada por FTP hasta que diga "se aprueba".
+Estado: **aprobado por Fernando el 2026-12-14** con las decisiones por omisión del §7; **implementado** (§9). Falta que Fernando lo suba por FTP y lo verifique con `PUBLICAR-T-020-trazeed.md`.
 Origen: pedido de Fernando del 2026-12-14: el proyecto pasa a llamarse **trazeed** (`trazeed.com`), que hoy solo redirige a `https://shplastics.com.mx/trazeed`. En el mismo hosting de shplastics se quiere alojar una página raíz de "Próximamente" y el demo, en un apartado como `/trazeed/demo`.
 Decisiones relacionadas: ADR-0019 (hosting con el primer cliente), ADR-0020 (un solo repositorio), ADR-0021 (demo separado del producto, punto 3: sin hosting hasta presentarlo), ADR-0022 (sin avisos de demo en pantalla), ADR-0025 (Propuesta, este plan), P-40 (sin PIN), P-44 y P-45 (nuevas).
 
@@ -129,3 +129,13 @@ Con `/ensayar-demo` sobre `dist-web/` servido como archivos estáticos (sin Node
 - **El hosting ignora el `.htaccess`:** la CSP sigue en `<meta>`; `nosniff` y `noindex` se pierden en ese caso. Se verifica al publicar.
 - **Mantener dos salidas:** cada cambio del demo debe pasar las pruebas en ambas. Las pruebas compartidas lo cubren.
 - **Recompilar el sitio de SHPlastics** y subirlo con "borrar lo que sobra" en el cliente FTP borraría `trazeed/`. La guía lo advierte.
+
+## 9. Implementación (2026-12-15)
+
+- **Página "Próximamente":** `sitio/` en la raíz del repositorio (`index.html`, `estilos.css`, `.htaccess`). Una charola de siembra dibujada en SVG con sus plántulas y una fresa; las plántulas brotan una sola vez al cargar (sin movimiento con "reducir movimiento"). Tema claro y oscuro según el sistema; sin JavaScript ni recursos externos.
+- **Demo en el navegador:** `demo/src/web/` (almacén en `localStorage`, adaptador de la API, SHA-256 síncrono y sustituto de `node:crypto`). La lógica de la API pasó a `presentation/demo-api.ts` y la usan NestJS y el navegador; `app.js` solo cambia en `api()`.
+- **Compilación:** `npm run build:web` (`demo/scripts/build-web.mjs`) arma `demo/dist-web/trazeed/`.
+- **Pruebas:** las 12 de la API corren contra NestJS y contra el navegador; nuevas pruebas de huella (igual a `node:crypto` en todos los eventos del caso), del almacén (recarga, todo o nada, versión anterior, datos dañados, navegador sin espacio), del mismo estado en ambas salidas y de la carpeta generada (sin recursos externos y el motor atendiendo la API sin servidor). 104 pruebas en verde con `npm run check`.
+- **Ensayo** con Playwright sobre la carpeta servida como archivos estáticos en `/trazeed/`: "Próximamente" en escritorio y en teléfono con tema oscuro; en el demo, inicio de sesión, las nueve pantallas, registrar lote (L-0822), escanear `L-0818-C05` y recargar con el lote todavía ahí. Sin errores de consola ni de CSP y sin peticiones fuera del sitio. Queda el ensayo con `/ensayar-demo` y la verificación en el hosting real.
+- **No cambió:** el repositorio `shplastics`, los eventos ni su significado, y la versión local con NestJS. `ARCHITECTURE.md` no describe el demo, así que no se tocó.
+

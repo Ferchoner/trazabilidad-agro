@@ -114,14 +114,17 @@ function toast(message, isError = false) {
 
 async function api(path, options = {}) {
   const seq = routeSeq;
-  const res = await fetch(`/api${path}`, {
+  const init = {
     ...options,
     headers: {
       'content-type': 'application/json',
       'x-demo-user': sessionUser ?? '',
       ...options.headers,
     },
-  });
+  };
+  // Publicado en un hosting estático, la API corre en este navegador (ADR-0025).
+  const local = window.trazeedLocal;
+  const res = local ? await local.fetch(`/api${path}`, init) : await fetch(`/api${path}`, init);
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
     const err = new Error(body.detail ?? 'No se pudo completar la operación.');

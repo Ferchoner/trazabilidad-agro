@@ -46,6 +46,8 @@ Configuración sensible (clave de sincronización, PIN iniciales) fuera del repo
 
 El demo de `demo/` no tiene PIN ni contraseña (P-40): el usuario se elige en una pantalla de inicio de sesión (ADR-0022), se recuerda en el navegador y viaja en un encabezado, así que no cumple "Autorización" de arriba y no se usa con datos reales. Mitigaciones: solo datos ficticios, escucha en `127.0.0.1` salvo que se pida `HOST=0.0.0.0`, permisos por rol verificados en el servidor, cabeceras CSP y `nosniff`, todo texto escapado en la interfaz y errores sin detalles internos. Sin avisos de demo en pantalla (ADR-0022), los datos ficticios no se distinguen a la vista: quien presenta lo aclara. El código leído por la pistola o la cámara se valida (ASCII imprimible, hasta 40 caracteres) y solo se consulta; la cámara se pide solo al pulsar su botón y se apaga al leer o cerrar.
 
+El demo publicado en `shplastics.com.mx/trazeed/demo/` (ADR-0025) no tiene servidor: la API corre en el navegador del visitante y los eventos se guardan en su `localStorage`, así que cada visitante solo ve y cambia sus propios datos y nada se envía a un servidor; la falta de PIN no expone datos de otros. La CSP va en `<meta>` de cada página y en `trazeed/.htaccess` junto con `nosniff` y `Referrer-Policy`; el demo lleva `noindex`. No hay recursos externos. Los datos de acceso al FTP del hosting no se guardan en el repositorio ni en el proyecto: la subida la hace Fernando.
+
 ## Auditoría
 
 El almacén de eventos es la auditoría de negocio. Además: inicios de sesión, fallos de autenticación, importaciones, sincronizaciones y respaldos se registran.

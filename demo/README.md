@@ -1,6 +1,6 @@
 # Demo para futuros clientes (T-012, T-013, ADR-0021, ADR-0022, ADR-0023)
 
-Demo de lotes, estados e inventario con los **datos ficticios del caso Productor A** (ADR-0017). Es material de ventas, **no es código de producto**: su código no se copia a `apps/` ni a `packages/` sin pasar por T-101. Corre en el entorno local; el hosting se decide después de presentarlo (ADR-0019, ADR-0021).
+Demo de lotes, estados e inventario con los **datos ficticios del caso Productor A** (ADR-0017). Es material de ventas, **no es código de producto**: su código no se copia a `apps/` ni a `packages/` sin pasar por T-101. Tiene dos salidas del mismo código: la local con NestJS y SQLite (ADR-0021) y la publicada en `shplastics.com.mx/trazeed/demo/`, que corre en el navegador (ADR-0025, más abajo).
 
 Planes aprobados: `docs/planes/PLAN-T-012-demo.md` y `docs/planes/PLAN-T-013-demo-producto-etiquetas.md`.
 
@@ -36,6 +36,17 @@ En Windows: doble clic en `INICIAR_DEMO.bat`.
 
 - Aplicación sobre una sola tabla: en la ficha, "Registrar aplicación" ofrece el lote, cada tabla donde el lote tiene charolas y todo su sector. Con el formulario abierto, escanear la etiqueta de la tabla la elige, y antes de guardar se ve a qué lotes alcanza y hasta cuándo no se entregan (ADR-0012, T-019).
 
+## Publicado en el hosting estático (T-020, ADR-0025)
+
+```bash
+npm run build:web    # genera dist-web/trazeed/: "Próximamente" (../sitio) y el demo en demo/
+```
+
+- El hosting de shplastics solo sirve archivos, así que el demo publicado no usa NestJS: `motor.js` lleva el mismo dominio, casos de uso y semilla, y atiende la API dentro del navegador (`src/web/local-api.ts`). `app.js` usa `window.trazeedLocal.fetch` cuando existe y la red en la versión local.
+- Los eventos se guardan en el `localStorage` del navegador del visitante: cada visitante tiene sus propios datos, se conservan al recargar y "Restablecer datos" solo afecta a ese navegador. No hay datos compartidos entre equipos: para mostrar captura desde el teléfono y consulta en la PC, usar la versión local.
+- La API es la misma en ambas salidas: `src/presentation/demo-api.ts` la usan el controlador de NestJS y el adaptador del navegador, y `test/api.spec.ts` corre los mismos casos contra los dos.
+- Cómo subirlo por FTP, verificarlo, la redirección de `trazeed.com` y cómo actualizarlo: `docs/planes/PUBLICAR-T-020-trazeed.md`.
+
 ## Qué muestra
 
 | Pantalla       | Qué enseña                                                                                                              | Reglas                              |
@@ -64,10 +75,12 @@ config/productor-a.json   configuración del productor (ADR-0015)
 src/domain/               reglas, máquina de estados y consultas, sin NestJS
 src/platform/             almacén de eventos SQLite, reloj, configuración, huellas
 src/application/          casos de uso: permisos, idempotencia, reconstrucción
-src/presentation/         API JSON de NestJS y errores como Problem Details
+src/presentation/         API JSON (DemoApi), su controlador NestJS y errores como Problem Details
+src/web/                  demo publicado: almacén en localStorage, API local, SHA-256 y motor.js
 src/seed/                 caso Productor A como eventos y Excel 2026 transcrito
 public/                   interfaz web (HTML, CSS y JavaScript sin framework)
-test/                     reglas, reconstrucción, almacén y API
+scripts/build-web.mjs     arma la carpeta para el hosting estático (npm run build:web)
+test/                     reglas, reconstrucción, almacén y API (en las dos salidas)
 ```
 
 ## Verificar

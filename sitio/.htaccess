@@ -1,0 +1,10 @@
+# trazeed en el hosting de shplastics.com.mx (T-020, ADR-0025). Aplica a esta carpeta y a demo/.
+# Si el hosting no tiene mod_headers, se ignora y la CSP sigue en el <meta> de cada página.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'"
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
