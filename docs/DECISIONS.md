@@ -318,3 +318,18 @@ Reemplazada parcialmente por ADR-0002 a ADR-0006 (2026-10-18). Sigue vigente par
 - **Consecuencias:** Un lote puede estar en varias mesas. Para el producto, cada productor elige lote, charola o ambos (P-14, T-123) y el código físico reutilizable de charola (BR-CHA-02) queda en T-123.
 - **Implementación en el demo:** `LotTransferred`, `LossRecorded`, `DispatchRecorded` y `LabelPrinted` aceptan un detalle opcional `trays`; sin él conservan su significado original (lote completo o "sin charola asignada"), así que los eventos ya guardados no cambian (regla 12). En lugar del `TraysTransferred` del plan se usó `LotTransferred` con `trays`, para no tener dos eventos que mueven lo mismo. El mapa usa un evento nuevo, `CavitiesMarked` (observada, sin observación o resembrada con plántula de otra charola del lote).
 - **Estado:** Aceptada para el demo (2026-11-04, Fernando).
+
+---
+
+## ADR-0025 — El demo se publica como página que corre en el navegador, junto a la página de trazeed
+
+- **Fecha:** 2026-12-15
+- **Contexto:** Fernando pidió el 2026-12-14 publicar el proyecto como **trazeed** (`trazeed.com`, que hoy redirige a `https://shplastics.com.mx/trazeed`) con una página de "Próximamente" en la raíz y el demo en `/trazeed/demo/`, en el hosting de shplastics. Ese hosting es estático por FTP (Apache; por sus cabeceras, hosting compartido de 20i, que no ejecuta Node.js) y el demo es NestJS con `node:sqlite` (ADR-0021). ADR-0021 punto 3 decía que el demo no se publica hasta presentarlo.
+- **Decisión (propuesta):**
+  1. Reemplaza ADR-0021 punto 3: el demo se publica en el hosting estático como una segunda salida del mismo código. El dominio, los casos de uso y la semilla se compilan a un archivo JavaScript que corre en el navegador del visitante, con los eventos guardados en ese navegador (`localStorage`). La versión local con NestJS no cambia y sigue siendo la que se presenta en la red del cliente.
+  2. Un adaptador reproduce las rutas y respuestas de la API de NestJS; las mismas pruebas de API corren contra ambas salidas. La huella SHA-256 del navegador debe dar lo mismo que `node:crypto` (regla 12).
+  3. Se agrega esbuild como dependencia de desarrollo del demo, solo para armar el archivo del navegador.
+  4. La página de trazeed y el demo publicado viven en este repositorio (ADR-0020); el repositorio `Ferchoner/shplastics` no cambia. Fernando sube la carpeta generada por FTP; el repositorio no guarda datos de acceso al hosting.
+- **Alternativas consideradas:** Servidor Node aparte en la nube (costo, proveedor antes del primer cliente, ADR-0019, y una sola base sin contraseña compartida por todos los visitantes); servidor administrado o VPS en 20i (costo y administración para un demo, mismos problemas); no publicar (el prospecto no lo prueba solo).
+- **Consecuencias:** Cada visitante tiene sus propios datos y "Restablecer datos" solo afecta su navegador; nada viaja a un servidor, así que la falta de PIN (P-40) no expone datos de otros. La versión publicada no demuestra datos compartidos entre equipos; eso se sigue mostrando con la versión local. Cada cambio del demo se prueba en las dos salidas. El aviso de datos ficticios en la versión publicada queda en P-44 y el dominio propio de `trazeed.com` en el hosting, en P-45. No cambia ADR-0019: el hosting del producto se sigue decidiendo con el primer cliente.
+- **Estado:** Propuesta (plan `planes/PLAN-T-020-publicar-trazeed-y-demo.md`, pendiente de aprobación de Fernando).

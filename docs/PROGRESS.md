@@ -106,6 +106,8 @@ No bloquean el Sprint 0.
 | P-40 | Autenticación local (PIN o contraseña) y clave de sincronización | T-109 |
 | P-41 | Datos personales: aviso y conservación | T-127 |
 | P-42 | Una aplicación en una mesa: bloquear la entrega de todo el lote con alguna charola ahí (lo que hace el demo, ADR-0024) o solo de las charolas tratadas | T-123 |
+| P-44 | Demo publicado (ADR-0025): mostrar o no una línea discreta de "datos de ejemplo" en el inicio de sesión, ya que el prospecto lo abre sin consultor (ADR-0022 la quitó para presentaciones) | T-020 |
+| P-45 | `trazeed.com` con dominio propio en el hosting (DNS, carpeta y SSL) o seguir con la redirección a `shplastics.com.mx/trazeed/` | T-020 |
 
 ### Decisiones cerradas
 
