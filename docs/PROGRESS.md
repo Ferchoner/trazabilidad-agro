@@ -107,6 +107,7 @@ No bloquean el Sprint 0.
 | P-41 | Datos personales: aviso y conservación | T-127 |
 | P-42 | Una aplicación en una mesa: bloquear la entrega de todo el lote con alguna charola ahí (lo que hace el demo, ADR-0024) o solo de las charolas tratadas | T-123 |
 | P-44 | Demo publicado (ADR-0025): mostrar o no una línea discreta de "datos de ejemplo" en el inicio de sesión, ya que el prospecto lo abre sin consultor (ADR-0022 la quitó para presentaciones) | T-020 |
+| P-46 | Logotipo horizontal de Trazeed para encabezados: el manual solo trae la versión vertical. Mientras el diseñador no entregue una, se arma con el icono y la palabra tomada del SVG del logo (ADR-0026) | T-021 |
 
 ### Decisiones cerradas
 
