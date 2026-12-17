@@ -38,6 +38,7 @@ Sprint 0 — Discovery and Architecture, desde el 2026-10-18 (`SPRINT.md`). Sin 
 
 - T-012 Demo para futuros clientes en `demo/`: NestJS 11 y SQLite local con los datos ficticios del Productor A; 33 pruebas en verde y recorrido en navegador de PC y teléfono. Guía en Word en la carpeta compartida (`demo/`). Siguiente paso: Fernando lo presenta y se decide si va a un hosting (ADR-0021).
 - T-013 Demo con aspecto de producto, escáner e impresión de etiquetas: 45 pruebas en verde (33 antes); recorrido en navegador con pistola simulada; las etiquetas impresas a PDF se leen con un decodificador independiente. Falta probar con pistola e impresora reales. Guía de prueba para la Ribetec RT-425 TT en `planes/PRUEBA-T-013-impresora-ribetec-rt425tt.md`.
+- T-021 Identidad visual de Trazeed en "Próximamente" y el demo (ADR-0026, PR #23): logos, paleta y Quicksand en tema claro y oscuro; 113 pruebas en verde (incluida una de contraste de colores) y recorrido en navegador de la carpeta estática y del demo local sin errores de consola ni CSP. Falta que Fernando lo revise y lo suba por FTP.
 - T-300 Kit v0.2 con las 33 mejoras aplicadas: Word 00 a 06 y 09 regenerados desde sus fuentes, nuevos Word 11 (acta de arranque), 12 (ficha de oportunidad), 13 (prueba de trazabilidad) y 14 (borrador de confidencialidad, requiere revisión legal), Excel 05, 07, 08 y 10 ajustados y presentación corregida. La v0.1 queda en `kit_consultor/versiones_anteriores/v0.1/`. M-32 (prompt del informe) se prueba con el primer cliente.
 - T-301 Plantilla Excel 15 "Configuración del productor" y prompt de configuración v1 en `AI_WORKFLOW.md`.
 
@@ -107,6 +108,7 @@ No bloquean el Sprint 0.
 | P-41 | Datos personales: aviso y conservación | T-127 |
 | P-42 | Una aplicación en una mesa: bloquear la entrega de todo el lote con alguna charola ahí (lo que hace el demo, ADR-0024) o solo de las charolas tratadas | T-123 |
 | P-44 | Demo publicado (ADR-0025): mostrar o no una línea discreta de "datos de ejemplo" en el inicio de sesión, ya que el prospecto lo abre sin consultor (ADR-0022 la quitó para presentaciones) | T-020 |
+| P-46 | Logotipo horizontal de Trazeed para encabezados: el manual solo trae la versión vertical. Mientras el diseñador no entregue una, se arma con el icono y la palabra tomada del SVG del logo (ADR-0026) | T-021 |
 
 ### Decisiones cerradas
 
