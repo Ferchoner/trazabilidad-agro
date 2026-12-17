@@ -1,6 +1,6 @@
 # PLAN T-021: Aplicar la identidad visual de Trazeed a la página "Próximamente" y al demo
 
-Estado: **propuesto, esperando la aprobación de Fernando**. No hay código escrito todavía.
+Estado: **aprobado por Fernando el 2026-12-17** con las decisiones por omisión del §4; **implementado** (§8, PR #23), en revisión.
 Origen: pedido de Fernando del 2026-12-17: se compartieron el manual de identidad de Trazeed (PDF), la tipografía Quicksand (Light, Regular, Medium, SemiBold y Bold, `.ttf`), dos iconos y cinco logos en SVG, con la paleta `#161915`, `#303A2D` y `#23E270`. Pide actualizar lo ya creado para trazeed.com (página "Próximamente") y el demo.
 Decisiones relacionadas: ADR-0022 (el demo se ve como producto terminado), ADR-0023 (etiquetas impresas en blanco y negro), ADR-0025 (publicación estática, sin recursos externos), T-015 (temas claro y oscuro con contraste ≥ 4.5:1), ADR-0026 (Propuesta, este plan), P-46 (nueva).
 
@@ -109,3 +109,13 @@ marca/
 - **Peso de la página:** 5 fuentes ≈ 100–125 KB la primera vez; después quedan en caché. Si pesa, se quitan 300 y 700.
 - **El hosting no conoce `.woff2`:** se cubre con el `.htaccess`; se verifica al publicar.
 - **Diseñador:** si el manual se actualiza (versión horizontal, grises, colores de estado), solo cambian los archivos de `marca/` y las variables de color.
+
+## 8. Implementación (2026-12-17)
+
+- `marca/` con los SVG entregados, la versión horizontal armada (P-46), el favicon, Quicksand en `.woff2` (5 pesos, unos 30 KB cada uno) y `OFL.txt`. Los colores de los SVG pasaron de su hoja de estilo interna a atributos `fill`: la CSP del sitio (`style-src 'self'`) también se aplica al SVG y habría bloqueado esos estilos. Los trazos y colores no cambian.
+- El favicon es el icono para fondo oscuro sobre un cuadro `#161915`, para que se vea igual en pestañas claras y oscuras (un SVG que cambie solo necesitaría una hoja de estilo interna).
+- Cambio respecto del §3.3: el texto del demo va en Quicksand **Medium (500)** y no Regular, porque Regular a 15 px se ve delgada en pantalla; el manual también la pone primero.
+- Las cifras de las tablas se ven bien alineadas a la derecha con Quicksand (decisión 6): no fue necesaria la fuente del sistema.
+- Pruebas: `test/marca.spec.ts` (archivos, colores de los SVG, fuentes que piden las hojas de estilo y contraste de las variables de ambos temas), `api.spec.ts` (NestJS sirve `/marca/` con su tipo y la CSP) y `web.spec.ts` (`build:web` copia `marca/` a las dos páginas sin el `LEEME.md`). `npm run check`: 113 pruebas en verde.
+- Ensayo en navegador (Chromium, con la CSP del `.htaccess`): "Próximamente" en claro, oscuro y teléfono; demo publicado en inicio de sesión, Resumen y Lotes en claro y oscuro, y en teléfono; demo local con NestJS en oscuro. Sin errores de consola, de CSP ni archivos faltantes; las fuentes cargan desde `marca/`.
+- Sin cambios en eventos, API, semilla ni etiqueta impresa; `STORAGE_KEY` no cambia.

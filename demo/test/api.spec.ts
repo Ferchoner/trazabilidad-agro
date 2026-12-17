@@ -16,7 +16,16 @@ describe('interfaz servida por el demo local', () => {
 
   it('sirve la interfaz', async () => {
     const page = await request(app.getHttpServer()).get('/').expect(200);
-    expect(page.text).toContain('Trazabilidad de plántula');
+    expect(page.text).toContain('alt="Trazeed"');
+  });
+
+  it('sirve los logos y las fuentes de la marca desde el propio demo (ADR-0026)', async () => {
+    const server = app.getHttpServer();
+    const logo = await request(server).get('/marca/logo-horizontal.svg').expect(200);
+    expect(logo.headers['content-type']).toMatch(/image\/svg\+xml/);
+    const font = await request(server).get('/marca/fuentes/quicksand-500.woff2').expect(200);
+    expect(font.headers['content-type']).toMatch(/font\/woff2/);
+    expect(font.headers['content-security-policy']).toContain("default-src 'self'");
   });
 
   it('no muestra avisos de demo en la interfaz (ADR-0022)', async () => {

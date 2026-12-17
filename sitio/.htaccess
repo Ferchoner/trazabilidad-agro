@@ -8,3 +8,9 @@
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# Tipos de los archivos de marca (T-021, ADR-0026), por si el hosting no los trae configurados.
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+</IfModule>
