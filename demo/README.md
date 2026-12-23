@@ -45,6 +45,7 @@ npm run build:web    # genera dist-web/trazeed/: "Próximamente" (../sitio) y el
 - El hosting de shplastics solo sirve archivos, así que el demo publicado no usa NestJS: `motor.js` lleva el mismo dominio, casos de uso y semilla, y atiende la API dentro del navegador (`src/web/local-api.ts`). `app.js` usa `window.trazeedLocal.fetch` cuando existe y la red en la versión local.
 - Los eventos se guardan en el `localStorage` del navegador del visitante: cada visitante tiene sus propios datos, se conservan al recargar y "Restablecer datos" solo afecta a ese navegador. No hay datos compartidos entre equipos: para mostrar captura desde el teléfono y consulta en la PC, usar la versión local.
 - La API es la misma en ambas salidas: `src/presentation/demo-api.ts` la usan el controlador de NestJS y el adaptador del navegador, y `test/api.spec.ts` corre los mismos casos contra los dos.
+- Los logos y las fuentes de Trazeed viven una sola vez en `../marca/` (ADR-0026): NestJS los sirve en `/marca/` y `build:web` los copia a `trazeed/marca/` y `trazeed/demo/marca/`. Ver `../marca/LEEME.md`.
 - Cómo subirlo por FTP, verificarlo, la redirección de `trazeed.com` y cómo actualizarlo: `docs/planes/PUBLICAR-T-020-trazeed.md`.
 
 ## Qué muestra
@@ -78,9 +79,9 @@ src/application/          casos de uso: permisos, idempotencia, reconstrucción
 src/presentation/         API JSON (DemoApi), su controlador NestJS y errores como Problem Details
 src/web/                  demo publicado: almacén en localStorage, API local, SHA-256 y motor.js
 src/seed/                 caso Productor A como eventos y Excel 2026 transcrito
-public/                   interfaz web (HTML, CSS y JavaScript sin framework)
+public/                   interfaz web (HTML, CSS y JavaScript sin framework); logos y fuentes en ../marca
 scripts/build-web.mjs     arma la carpeta para el hosting estático (npm run build:web)
-test/                     reglas, reconstrucción, almacén y API (en las dos salidas)
+test/                     reglas, reconstrucción, almacén, API (en las dos salidas) y marca
 ```
 
 ## Verificar

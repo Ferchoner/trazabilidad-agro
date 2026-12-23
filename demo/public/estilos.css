@@ -1,15 +1,50 @@
+/* Identidad de Trazeed (T-021, ADR-0026): Quicksand servida desde marca/, sin recursos externos. */
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('marca/fuentes/quicksand-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('marca/fuentes/quicksand-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('marca/fuentes/quicksand-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('marca/fuentes/quicksand-700.woff2') format('woff2');
+}
+
 :root {
-  --bg: #f6f5ef;
+  --bg: #f4f5f3;
   --surface: #ffffff;
-  --surface-2: #f0efe7;
-  --text: #1f2a1f;
-  --muted: #5d6a5d;
-  --border: #dcdccf;
+  --surface-2: #eceeea;
+  --text: #161915;
+  --muted: #535c50;
+  --border: #d9ded5;
   /* Borde de controles (campos, casillas, interruptor): ≥ 3:1 sobre la superficie. */
-  --border-strong: #7a8679;
-  --green: #2e7d32;
-  --green-dark: #1b5e20;
-  --green-soft: #e3f1e1;
+  --border-strong: #788274;
+  /* Verde de la marca (#23E270): botones, interruptor, acentos. Con letra #161915 (10.3:1). */
+  --brand: #23e270;
+  --brand-hover: #1cc862;
+  --on-brand: #161915;
+  /* Verde para texto y bordes con significado: #23E270 sobre blanco da 1.7:1 (ADR-0026). */
+  --green: #0b7a3a;
+  --green-dark: #075c2b;
+  --green-soft: #dcf7e6;
   --on-green: #ffffff;
   --red: #b3261e;
   --red-soft: #fbe7e5;
@@ -18,9 +53,11 @@
   --amber-soft: #fff1d6;
   --blue: #1f5a96;
   --blue-soft: #e4eef9;
-  --gray-soft: #ecebe4;
+  --gray-soft: #eceeea;
   --radius: 10px;
-  --shadow: 0 1px 2px rgba(31, 42, 31, 0.08);
+  --shadow: 0 1px 2px rgba(22, 25, 21, 0.08);
+  --logo-claro: block;
+  --logo-oscuro: none;
   color-scheme: light;
 }
 
@@ -28,17 +65,20 @@
    o se fuerza al elegir oscuro. Los dos bloques deben ser idénticos. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #141a14;
-    --surface: #1c241c;
-    --surface-2: #232d23;
-    --text: #e6ece4;
-    --muted: #a3b1a1;
-    --border: #334033;
-    --border-strong: #6b7a69;
-    --green: #7cc47f;
-    --green-dark: #a5d6a7;
-    --green-soft: #213a22;
-    --on-green: #102010;
+    --bg: #161915;
+    --surface: #1e231d;
+    --surface-2: #2a3227;
+    --text: #eef1ec;
+    --muted: #a7b1a3;
+    --border: #343e31;
+    --border-strong: #6f7b6b;
+    --brand: #23e270;
+    --brand-hover: #5be993;
+    --on-brand: #161915;
+    --green: #23e270;
+    --green-dark: #7ff0ab;
+    --green-soft: #1b3524;
+    --on-green: #161915;
     --red: #f28b82;
     --red-soft: #3d1f1d;
     --on-red: #2a0f0d;
@@ -46,23 +86,28 @@
     --amber-soft: #3a2f16;
     --blue: #8ab4f8;
     --blue-soft: #1d2b3d;
-    --gray-soft: #2a332a;
+    --gray-soft: #2a3227;
     --shadow: none;
+    --logo-claro: none;
+    --logo-oscuro: block;
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --bg: #141a14;
-  --surface: #1c241c;
-  --surface-2: #232d23;
-  --text: #e6ece4;
-  --muted: #a3b1a1;
-  --border: #334033;
-  --border-strong: #6b7a69;
-  --green: #7cc47f;
-  --green-dark: #a5d6a7;
-  --green-soft: #213a22;
-  --on-green: #102010;
+  --bg: #161915;
+  --surface: #1e231d;
+  --surface-2: #2a3227;
+  --text: #eef1ec;
+  --muted: #a7b1a3;
+  --border: #343e31;
+  --border-strong: #6f7b6b;
+  --brand: #23e270;
+  --brand-hover: #5be993;
+  --on-brand: #161915;
+  --green: #23e270;
+  --green-dark: #7ff0ab;
+  --green-soft: #1b3524;
+  --on-green: #161915;
   --red: #f28b82;
   --red-soft: #3d1f1d;
   --on-red: #2a0f0d;
@@ -70,8 +115,10 @@
   --amber-soft: #3a2f16;
   --blue: #8ab4f8;
   --blue-soft: #1d2b3d;
-  --gray-soft: #2a332a;
+  --gray-soft: #2a3227;
   --shadow: none;
+  --logo-claro: none;
+  --logo-oscuro: block;
   color-scheme: dark;
 }
 
@@ -88,7 +135,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font:
-    15px/1.5 system-ui,
+    500 15px/1.5 'Quicksand',
+    system-ui,
     -apple-system,
     'Segoe UI',
     Roboto,
@@ -143,16 +191,21 @@ h3 {
   gap: 0.6rem;
   align-items: center;
 }
-.logo {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 62%, #c0392b 55%, transparent 56%),
-    radial-gradient(ellipse at 50% 18%, #2e7d32 40%, transparent 42%);
+/* Logotipo de Trazeed (ADR-0026): una imagen por tema; las variables --logo-* cambian con el tema. */
+.logo-claro {
+  display: var(--logo-claro);
 }
-.brand-title {
-  font-weight: 700;
+.logo-oscuro {
+  display: var(--logo-oscuro);
+}
+.brand-logo {
+  width: auto;
+  height: 28px;
+}
+.top .brand-sub {
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--border);
+  line-height: 1.2;
 }
 .brand-sub {
   color: var(--muted);
@@ -203,8 +256,8 @@ h3 {
   border-bottom: 3px solid transparent;
 }
 .tabs a.active {
-  color: var(--green-dark);
-  border-bottom-color: var(--green);
+  color: var(--text);
+  border-bottom-color: var(--brand);
   font-weight: 600;
 }
 
@@ -446,11 +499,11 @@ button.danger {
   min-height: 2.5rem;
 }
 button.primary {
-  background: var(--green);
-  color: var(--on-green);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 button.primary:hover {
-  background: var(--green-dark);
+  background: var(--brand-hover);
 }
 button.secondary {
   background: var(--surface);
@@ -761,6 +814,15 @@ dl.facts + h3 {
   align-items: flex-start;
   gap: 0.75rem;
 }
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.login-brand img {
+  width: 96px;
+  height: 96px;
+}
 
 /* ---------- interruptor de tema (T-015) ---------- */
 
@@ -806,8 +868,8 @@ dl.facts + h3 {
   height: 12px;
 }
 .theme-toggle[aria-checked='true'] .theme-track {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--brand);
+  border-color: var(--brand);
 }
 .theme-toggle[aria-checked='true'] .theme-knob {
   transform: translateX(20px);

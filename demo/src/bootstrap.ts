@@ -5,6 +5,8 @@ import { AppModule, DemoOptions } from './app.module';
 import { ProblemFilter } from './presentation/problem.filter';
 
 export const PUBLIC_DIR = join(__dirname, '..', 'public');
+/** Logos y fuentes de Trazeed, una sola copia en el repositorio (T-021, ADR-0026). */
+export const BRAND_DIR = join(__dirname, '..', '..', 'marca');
 
 export async function createApp(
   options: DemoOptions,
@@ -25,5 +27,6 @@ export async function createApp(
     next();
   });
   app.useStaticAssets(PUBLIC_DIR, { index: 'index.html' });
+  app.useStaticAssets(BRAND_DIR, { prefix: '/marca/', index: false, dotfiles: 'deny' });
   return app;
 }

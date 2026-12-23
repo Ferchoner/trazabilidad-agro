@@ -5,10 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <script src="tema.js"></script>
-    <title>Trazabilidad de plántula</title>
+    <title>Trazeed</title>
+    <link rel="icon" href="marca/favicon.svg" type="image/svg+xml" />
     <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='11' fill='%23c0392b'/%3E%3Cpath d='M16 7c-3-4-7-3-8-1 3 0 5 1 8 4 3-3 5-4 8-4-1-2-5-3-8 1z' fill='%232e7d32'/%3E%3C/svg%3E"
+      rel="preload"
+      href="marca/fuentes/quicksand-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="estilos.css" />
   </head>
@@ -16,12 +20,22 @@
     <section id="login" class="login" hidden aria-labelledby="login-title">
       <div class="login-card">
         <div class="login-head">
-          <div class="brand">
-            <span class="logo" aria-hidden="true"></span>
-            <div>
-              <div class="brand-title">Trazabilidad de plántula</div>
-              <div class="brand-sub" data-producer></div>
-            </div>
+          <div class="login-brand">
+            <img
+              class="logo-claro"
+              src="marca/logo-color.svg"
+              alt="Trazeed"
+              width="96"
+              height="96"
+            />
+            <img
+              class="logo-oscuro"
+              src="marca/logo-color-oscuro.svg"
+              alt="Trazeed"
+              width="96"
+              height="96"
+            />
+            <div class="brand-sub" data-producer></div>
           </div>
           <button
             type="button"
@@ -60,11 +74,21 @@
     <div id="shell" hidden>
       <header class="top">
         <div class="brand">
-          <span class="logo" aria-hidden="true"></span>
-          <div>
-            <div class="brand-title">Trazabilidad de plántula</div>
-            <div class="brand-sub" data-producer></div>
-          </div>
+          <img
+            class="brand-logo logo-claro"
+            src="marca/logo-horizontal.svg"
+            alt="Trazeed"
+            width="153"
+            height="28"
+          />
+          <img
+            class="brand-logo logo-oscuro"
+            src="marca/logo-horizontal-oscuro.svg"
+            alt="Trazeed"
+            width="153"
+            height="28"
+          />
+          <div class="brand-sub" data-producer></div>
         </div>
         <form class="scan-box" id="scan-form" role="search">
           <label class="sr-only" for="scan-input">Escanear o escribir código</label>

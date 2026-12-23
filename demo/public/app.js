@@ -1936,7 +1936,7 @@ async function init() {
   document
     .querySelectorAll('[data-producer]')
     .forEach((el) => (el.textContent = config.producer.name));
-  document.title = `Trazabilidad de plántula · ${config.producer.name}`;
+  document.title = `Trazeed · ${config.producer.name}`;
   document.getElementById('today').textContent = `Hoy: ${fmtDate(config.today)}`;
   window.addEventListener('hashchange', () => sessionUser && route());
   window.addEventListener('afterprint', () => ($print.innerHTML = ''));

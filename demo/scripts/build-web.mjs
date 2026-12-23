@@ -1,14 +1,24 @@
 // Arma la carpeta que se sube al hosting estático (T-020, ADR-0025):
 //   <salida>/trazeed/        página "Próximamente" (../sitio)
 //   <salida>/trazeed/demo/   el demo, con la API corriendo en el navegador (motor.js)
+//   marca/ en las dos, con logos y fuentes de Trazeed (../marca, T-021, ADR-0026)
 // Uso: npm run build:web [-- --out <carpeta>]   (por omisión, dist-web)
 import { build } from 'esbuild';
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  cpSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const demoDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const siteDir = resolve(demoDir, '..', 'sitio');
+export const brandDir = resolve(demoDir, '..', 'marca');
 const outArg = process.argv.indexOf('--out');
 const outRoot = resolve(demoDir, outArg > 0 ? process.argv[outArg + 1] : 'dist-web');
 const site = join(outRoot, 'trazeed');
@@ -44,6 +54,12 @@ export async function buildWeb() {
   mkdirSync(demo, { recursive: true });
 
   for (const name of readdirSync(siteDir)) copyFileSync(join(siteDir, name), join(site, name));
+
+  // Una sola copia en el repositorio; cada página la lee con rutas relativas (marca/...).
+  // LEEME.md es documentación del repositorio y no se publica.
+  const onlyAssets = (src) => !src.endsWith('.md');
+  cpSync(brandDir, join(site, 'marca'), { recursive: true, filter: onlyAssets });
+  cpSync(brandDir, join(demo, 'marca'), { recursive: true, filter: onlyAssets });
 
   const publicDir = join(demoDir, 'public');
   for (const name of readdirSync(publicDir))

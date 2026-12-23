@@ -334,3 +334,19 @@ Reemplazada parcialmente por ADR-0002 a ADR-0006 (2026-10-18). Sigue vigente par
 - **Consecuencias:** Cada visitante tiene sus propios datos y "Restablecer datos" solo afecta su navegador; nada viaja a un servidor, así que la falta de PIN (P-40) no expone datos de otros. La versión publicada no demuestra datos compartidos entre equipos; eso se sigue mostrando con la versión local. Cada cambio del demo se prueba en las dos salidas. El aviso de datos ficticios en la versión publicada queda en P-44 y el dominio propio de `trazeed.com` en el hosting, en P-45 (cerrada el 2026-12-14: sin dominio propio por el costo; se sigue con la redirección). No cambia ADR-0019: el hosting del producto se sigue decidiendo con el primer cliente.
 - **Implementación:** la lógica de la API pasó de `api.controller.ts` a `presentation/demo-api.ts`, sin NestJS, y la usan el controlador y el adaptador del navegador (`web/local-api.ts`). Los errores se traducen igual en ambas salidas (`presentation/problem.ts`). Los casos de uso dependen de la interfaz `EventLog`, que cumplen el almacén SQLite y el del navegador. esbuild sustituye `node:crypto` por `web/node-crypto-shim.ts` y rechaza cualquier otro módulo de Node.
 - **Estado:** Aceptada (2026-12-14, Fernando aprobó el plan `planes/PLAN-T-020-publicar-trazeed-y-demo.md`).
+
+---
+
+## ADR-0026 — Identidad visual de Trazeed en la página "Próximamente" y en el demo
+
+- **Fecha:** 2026-12-17
+- **Contexto:** Fernando compartió el 2026-12-17 el manual de identidad de Trazeed: logotipo vertical (icono y palabra), iconos, paleta `#161915`, `#303A2D` y `#23E270`, y la tipografía Quicksand (SIL Open Font License). La página "Próximamente" y el demo (ADR-0025) usan una marca provisional (fresa roja, fuente del sistema, verde `#2E7D32`).
+- **Decisión:**
+  1. "Próximamente" y el demo adoptan el logotipo, los iconos, la paleta y Quicksand del manual. Los SVG se usan tal cual se entregaron; las fuentes se convierten a `.woff2` y se sirven desde el propio sitio (sin recursos externos, ADR-0025).
+  2. Los archivos de marca viven una sola vez en `marca/` del repositorio; `build:web` los copia a la carpeta publicada y NestJS los sirve en `/marca/`. El manual en PDF queda fuera del repositorio (carpeta del proyecto). `marca/LEEME.md` aclara que el nombre y el logotipo no quedan bajo la licencia Apache 2.0.
+  3. Donde la paleta no alcanza para el contraste (verde sobre blanco, 1.7:1) se usan tonos derivados de la misma paleta solo para texto; los colores de estado del negocio (pérdida, cuarentena, información) se conservan.
+  4. La etiqueta impresa sigue en blanco y negro con Arial (ADR-0023).
+- **Alternativas consideradas:** Cargar Quicksand desde Google Fonts (rompe la CSP y el demo sin Internet); usar el verde de la marca también como texto en tema claro (ilegible); copiar los archivos de marca dentro de `sitio/` y `demo/public/` (dos copias que mantener).
+- **Consecuencias:** El manual no trae versión horizontal del logotipo; mientras no exista, el encabezado arma icono y palabra (P-46). Un cambio de manual solo toca `marca/` y las variables de color. La guía del demo en Word conserva capturas con el aspecto anterior hasta que se actualice.
+- **Implementación:** los SVG pasan sus colores de la hoja de estilo interna a atributos `fill`, porque la CSP (`style-src 'self'`) se aplica también a los SVG servidos por el sitio; los trazos no cambian. La versión horizontal del encabezado (`logo-horizontal*.svg`) se arma con el icono y la palabra del logo vertical. El favicon es `icono2` sobre un cuadro `#161915`, para verse en pestañas claras y oscuras. El demo usa Quicksand Medium (500) como texto base, que se lee mejor que Regular en pantalla a 15 px. Una prueba (`test/marca.spec.ts`) revisa los colores de los SVG y el contraste de las variables de ambos temas.
+- **Estado:** Aceptada (2026-12-17, Fernando aprobó el plan `planes/PLAN-T-021-identidad-trazeed.md` con sus decisiones por omisión).

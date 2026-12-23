@@ -187,6 +187,22 @@ describe('carpeta para el hosting estático (npm run build:web)', () => {
       expect(existsSync(join(demo, f))).toBe(true);
   });
 
+  it('copia los logos y las fuentes de la marca a las dos páginas, sin el LEEME (ADR-0026)', () => {
+    for (const dir of [site, demo]) {
+      for (const f of [
+        'favicon.svg',
+        'logo-color.svg',
+        'logo-color-oscuro.svg',
+        'logo-horizontal.svg',
+        'logo-horizontal-oscuro.svg',
+        'fuentes/quicksand-500.woff2',
+        'fuentes/OFL.txt',
+      ])
+        expect(existsSync(join(dir, 'marca', f))).toBe(true);
+      expect(existsSync(join(dir, 'marca', 'LEEME.md'))).toBe(false);
+    }
+  });
+
   it('carga el motor antes de la interfaz, con CSP y fuera de buscadores', () => {
     const html = readFileSync(join(demo, 'index.html'), 'utf8');
     expect(html.indexOf('motor.js')).toBeGreaterThan(0);
